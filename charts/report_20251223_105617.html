@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可视化分析报告 - 20251223_105617</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .summary {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-card h3 {
+            margin: 0;
+            font-size: 1.5em;
+            border: none;
+        }
+        .stat-card p {
+            margin: 10px 0 0 0;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .chart-item {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .chart-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        table th {
+            background-color: #3498db;
+            color: white;
+        }
+        table tr:hover {
+            background-color: #f5f5f5;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        .info-box {
+            background-color: #e3f2fd;
+            border: 1px solid #bbdefb;
+            color: #1565c0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 携程旅行可视化分析报告</h1>
+        <p>生成时间: 2025-12-23 10:56:34</p>
+        <p>数据来源: MySQL数据库</p>
+        
+        <div class="summary">
+            <h2>📈 数据概览</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>199</h3>
+                    <p>总景点数</p>
+                </div>
+                <div class="stat-card">
+                    <h3>24</h3>
+                    <p>城市数量</p>
+                </div>
+                <div class="stat-card">
+                    <h3>9845</h3>
+                    <p>总评论数</p>
+                </div>
+                <div class="stat-card">
+                    <h3>4.52</h3>
+                    <p>平均评分</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <h3>📋 分析说明</h3>
+            <p>本报告基于携程旅行景点数据生成，包含以下分析：</p>
+            <ul>
+                <li>景点城市分布分析（排除"未知"城市）</li>
+                <li>评分分布统计（使用新的评分区间）</li>
+                <li>各城市评分对比（Top 10）</li>
+                <li>基于评论数据的城市关键词云分析</li>
+            </ul>
+        </div>
+        
+        <h2>🏙️ 城市分布Top 10（排除"未知"）</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>城市</th>
+                    <th>景点数量</th>
+                    <th>占比</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>苏州</td><td>11</td><td>5.5%</td></tr><tr><td>武汉</td><td>10</td><td>5.0%</td></tr><tr><td>济南</td><td>10</td><td>5.0%</td></tr><tr><td>广州</td><td>10</td><td>5.0%</td></tr><tr><td>天津</td><td>10</td><td>5.0%</td></tr><tr><td>青岛</td><td>9</td><td>4.5%</td></tr><tr><td>成都</td><td>8</td><td>4.0%</td></tr><tr><td>厦门</td><td>8</td><td>4.0%</td></tr><tr><td>深圳</td><td>8</td><td>4.0%</td></tr><tr><td>上海</td><td>8</td><td>4.0%</td></tr>
+            </tbody>
+        </table>
+        
+        <h2>🎨 可视化图表</h2>
+        
+        <div class="chart-grid">
+
+            <div class="chart-item">
+                <h3>城市景点数量分布（Top 10）</h3>
+                <p>显示各城市的景点数量（排除'未知'城市），反映旅游热点城市</p>
+                <img src="db_20251223_105617_city_distribution.png" alt="城市景点数量分布（Top 10）">
+            </div>
+        
+            <div class="chart-item">
+                <h3>景点评分分布</h3>
+                <p>整体评分分布情况，包含平均值和中位数</p>
+                <img src="db_20251223_105617_rating_distribution.png" alt="景点评分分布">
+            </div>
+        
+            <div class="chart-item">
+                <h3>苏州景点评分分布</h3>
+                <p>苏州景点的评分等级分布（4.8分以上、4.5-4.8分、4.2-4.5分、4.0-4.2分、4.0分以下）</p>
+                <img src="db_20251223_105617_rating_pie_苏州.png" alt="苏州景点评分分布">
+            </div>
+        
+            <div class="chart-item">
+                <h3>武汉景点评分分布</h3>
+                <p>武汉景点的评分等级分布（4.8分以上、4.5-4.8分、4.2-4.5分、4.0-4.2分、4.0分以下）</p>
+                <img src="db_20251223_105617_rating_pie_武汉.png" alt="武汉景点评分分布">
+            </div>
+        
+            <div class="chart-item">
+                <h3>济南景点评分分布</h3>
+                <p>济南景点的评分等级分布（4.8分以上、4.5-4.8分、4.2-4.5分、4.0-4.2分、4.0分以下）</p>
+                <img src="db_20251223_105617_rating_pie_济南.png" alt="济南景点评分分布">
+            </div>
+        
+            <div class="chart-item">
+                <h3>广州景点评分分布</h3>
+                <p>广州景点的评分等级分布（4.8分以上、4.5-4.8分、4.2-4.5分、4.0-4.2分、4.0分以下）</p>
+                <img src="db_20251223_105617_rating_pie_广州.png" alt="广州景点评分分布">
+            </div>
+        
+            <div class="chart-item">
+                <h3>天津景点评分分布</h3>
+                <p>天津景点的评分等级分布（4.8分以上、4.5-4.8分、4.2-4.5分、4.0-4.2分、4.0分以下）</p>
+                <img src="db_20251223_105617_rating_pie_天津.png" alt="天津景点评分分布">
+            </div>
+        
+            <div class="chart-item">
+                <h3>青岛景点评分分布</h3>
+                <p>青岛景点的评分等级分布（4.8分以上、4.5-4.8分、4.2-4.5分、4.0-4.2分、4.0分以下）</p>
+                <img src="db_20251223_105617_rating_pie_青岛.png" alt="青岛景点评分分布">
+            </div>
+        
+            <div class="chart-item">
+                <h3>成都景点评分分布</h3>
+                <p>成都景点的评分等级分布（4.8分以上、4.5-4.8分、4.2-4.5分、4.0-4.2分、4.0分以下）</p>
+                <img src="db_20251223_105617_rating_pie_成都.png" alt="成都景点评分分布">
+            </div>
+        
+            <div class="chart-item">
+                <h3>厦门景点评分分布</h3>
+                <p>厦门景点的评分等级分布（4.8分以上、4.5-4.8分、4.2-4.5分、4.0-4.2分、4.0分以下）</p>
+                <img src="db_20251223_105617_rating_pie_厦门.png" alt="厦门景点评分分布">
+            </div>
+        
+            <div class="chart-item">
+                <h3>深圳景点评分分布</h3>
+                <p>深圳景点的评分等级分布（4.8分以上、4.5-4.8分、4.2-4.5分、4.0-4.2分、4.0分以下）</p>
+                <img src="db_20251223_105617_rating_pie_深圳.png" alt="深圳景点评分分布">
+            </div>
+        
+            <div class="chart-item">
+                <h3>上海景点评分分布</h3>
+                <p>上海景点的评分等级分布（4.8分以上、4.5-4.8分、4.2-4.5分、4.0-4.2分、4.0分以下）</p>
+                <img src="db_20251223_105617_rating_pie_上海.png" alt="上海景点评分分布">
+            </div>
+        
+            <div class="chart-item">
+                <h3>苏州评论关键词云</h3>
+                <p>基于苏州景点评论的高频词汇（使用真实评论数据）</p>
+                <img src="db_20251223_105617_wordcloud_苏州.png" alt="苏州评论关键词云">
+            </div>
+        
+            <div class="chart-item">
+                <h3>武汉评论关键词云</h3>
+                <p>基于武汉景点评论的高频词汇（使用真实评论数据）</p>
+                <img src="db_20251223_105617_wordcloud_武汉.png" alt="武汉评论关键词云">
+            </div>
+        
+            <div class="chart-item">
+                <h3>济南评论关键词云</h3>
+                <p>基于济南景点评论的高频词汇（使用真实评论数据）</p>
+                <img src="db_20251223_105617_wordcloud_济南.png" alt="济南评论关键词云">
+            </div>
+        
+            <div class="chart-item">
+                <h3>广州评论关键词云</h3>
+                <p>基于广州景点评论的高频词汇（使用真实评论数据）</p>
+                <img src="db_20251223_105617_wordcloud_广州.png" alt="广州评论关键词云">
+            </div>
+        
+            <div class="chart-item">
+                <h3>天津评论关键词云</h3>
+                <p>基于天津景点评论的高频词汇（使用真实评论数据）</p>
+                <img src="db_20251223_105617_wordcloud_天津.png" alt="天津评论关键词云">
+            </div>
+        
+        </div>
+        
+        <div class="footer">
+            <p>生成工具: 携程旅行可视化推荐系统</p>
+            <p>数据来源: 携程旅行网</p>
+            <p>© 2024 华中科技大学电子信息与通信学院</p>
+        </div>
+    </div>
+</body>
+</html>
